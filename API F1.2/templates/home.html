@@ -1,0 +1,60 @@
+{{define "home"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - API F1</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Bienvenue sur l'API F1</h1>
+        <p>Découvrez tout sur la Formule 1 : pilotes, équipes, calendrier et classements</p>
+    </header>
+    <nav>
+        <a href="/">Accueil</a>
+        <a href="/calendrier">Calendrier</a>
+        <a href="/drivers">Pilotes</a>
+        <a href="/results">Classement</a>
+        <a href="/favoris">Favoris</a>
+        <a href="/about">À Propos</a>
+    </nav>
+    </nav>
+    <main>
+        <section>
+            <h2>Explorez le monde de la F1</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-around;">
+                <div class="card">
+                    <h3>🏎️ Pilotes</h3>
+                    <p>Découvrez les pilotes de F1, leurs équipes et leurs statistiques.</p>
+                    <a href="/drivers">Voir les pilotes</a>
+                </div>
+                <div class="card">
+                    <h3>📅 Calendrier</h3>
+                    <p>Consultez le calendrier des courses de la saison.</p>
+                    <a href="/calendrier">Voir le calendrier</a>
+                </div>
+                <div class="card">
+                    <h3>🏆 Classement</h3>
+                    <p>Suivez les résultats et classements des pilotes.</p>
+                    <a href="/results">Voir le classement</a>
+                </div>
+                <div class="card">
+                    <h3>⭐ Favoris</h3>
+                    <p>Gérez vos pilotes favoris.</p>
+                    <a href="/favoris">Voir mes favoris</a>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>À propos</h2>
+            <p>Ce site utilise l'API OpenF1 pour fournir des informations en temps réel sur la Formule 1.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 API F1 - Données fournies par OpenF1</p>
+    </footer>
+</body>
+</html>
+{{end}}

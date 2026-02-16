@@ -1,0 +1,101 @@
+{{define "list_drivers"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Pilotes</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Liste des Pilotes F1</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/calendrier">Calendrier</a>
+            <a href="/drivers">Pilotes</a>
+            <a href="/results">Classement</a>
+            <a href="/favoris">Favoris</a>
+            <a href="/about">À Propos</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <form action="/drivers/search" method="get">
+                <input type="text" name="query" placeholder="Rechercher par nom ou équipe" value="{{.Query}}">
+                <select name="team">
+                    <option value="">Toutes les équipes</option>
+                    {{range .Teams}}
+                    <option value="{{.}}" {{if eq . $.Team}}selected{{end}}>{{.}}</option>
+                    {{end}}
+                </select>
+                <button type="submit">Rechercher</button>
+            </form>
+
+            <!-- Sélecteur du nombre d'éléments par page -->
+            <div style="margin: 20px 0; text-align: center;">
+                <label for="limit-select">Éléments par page :</label>
+                <select id="limit-select" onchange="changeLimit(this.value)">
+                    <option value="10" {{if eq .Limit 10}}selected{{end}}>10</option>
+                    <option value="20" {{if eq .Limit 20}}selected{{end}}>20</option>
+                    <option value="30" {{if eq .Limit 30}}selected{{end}}>30</option>
+                </select>
+            </div>
+
+            <h2>Liste des Pilotes</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Affichage de {{len .Drivers}} pilote(s) sur {{.TotalItems}} (Page {{.CurrentPage}} sur {{.TotalPages}})
+            </p>
+
+            <ul>
+                {{range .Drivers}}
+                <li>
+                    <img src="{{.Images}}" alt="{{.FullName}}">
+                    <h3>{{.FirstName}} {{.LastName}}</h3>
+                    <p>Équipe : {{.TeamName}}</p>
+                    <a href="/add-favori?id={{ .DriverNumber }}">⭐ Ajouter aux favoris</a>
+                    <a href="/infodrivers?id={{.DriverNumber}}">Détails</a>
+                </li>
+                {{end}}
+            </ul>
+
+            <!-- Pagination -->
+            {{if gt .TotalPages 1}}
+            <div style="text-align: center; margin-top: 30px;">
+                <div class="pagination">
+                    {{if gt .CurrentPage 1}}
+                    <a href="?page=1&limit={{.Limit}}&query={{.Query}}&team={{.Team}}" class="page-btn">« Première</a>
+                    <a href="?page={{dec .CurrentPage}}&limit={{.Limit}}&query={{.Query}}&team={{.Team}}" class="page-btn">‹ Précédente</a>
+                    {{end}}
+
+                    {{range $i := iterate $.CurrentPage $.TotalPages}}
+                    {{if or (eq $i $.CurrentPage) (and (ge $i (sub $.CurrentPage 2)) (le $i (add $.CurrentPage 2)))}}
+                    <a href="?page={{$i}}&limit={{$.Limit}}&query={{$.Query}}&team={{$.Team}}"
+                       class="page-btn {{if eq $i $.CurrentPage}}active{{end}}">{{$i}}</a>
+                    {{end}}
+                    {{end}}
+
+                    {{if lt .CurrentPage .TotalPages}}
+                    <a href="?page={{inc .CurrentPage}}&limit={{.Limit}}&query={{.Query}}&team={{.Team}}" class="page-btn">Suivante ›</a>
+                    <a href="?page={{.TotalPages}}&limit={{.Limit}}&query={{.Query}}&team={{.Team}}" class="page-btn">Dernière »</a>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 API F1</p>
+    </footer>
+
+    <script>
+        function changeLimit(limit) {
+            const url = new URL(window.location);
+            url.searchParams.set('limit', limit);
+            url.searchParams.set('page', '1'); // Reset to first page when changing limit
+            window.location.href = url.toString();
+        }
+    </script>
+</body>
+</html>
+{{end}}

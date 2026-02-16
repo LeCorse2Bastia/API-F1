@@ -1,0 +1,44 @@
+{{define "results_classement"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classement</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Classement F1</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/calendrier">Calendrier</a>
+            <a href="/drivers">Pilotes</a>
+            <a href="/results">Classement</a>
+            <a href="/favoris">Favoris</a>
+            <a href="/about">À Propos</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <form action="/results" method="get">
+                <input type="text" name="date" placeholder="Filtrer par date (YYYY-MM-DD)" value="{{.Date}}">
+                <input type="number" name="position" placeholder="Position" min="1" value="{{.Position}}">
+                <button type="submit">Filtrer</button>
+            </form>
+            <h2>Classement</h2>
+            <ul>
+                {{range .Results}}
+                <li>
+                    <strong>Position {{.Position}}</strong> - Pilote #{{.DriverNumber}} - {{.Date}}
+                </li>
+                {{end}}
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 API F1</p>
+    </footer>
+</body>
+</html>
+{{end}}

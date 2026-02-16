@@ -1,0 +1,176 @@
+{{define "about"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos - API F1</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>À Propos du Projet API F1</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/calendrier">Calendrier</a>
+            <a href="/drivers">Pilotes</a>
+            <a href="/results">Classement</a>
+            <a href="/favoris">Favoris</a>
+            <a href="/about">À Propos</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>🏎️ Présentation du Projet</h2>
+            <p>Ce projet est une application web développée en Go qui offre une interface moderne et intuitive pour explorer l'univers de la Formule 1. Utilisant l'API OpenF1, le site fournit des informations en temps réel sur les pilotes, le calendrier des courses, les classements et permet une gestion personnelle des favoris.</p>
+
+            <h2>🎯 Objectifs</h2>
+            <ul>
+                <li>Fournir une expérience utilisateur fluide et moderne</li>
+                <li>Intégrer des données temps réel via l'API OpenF1</li>
+                <li>Implémenter des fonctionnalités de filtrage et recherche avancées</li>
+                <li>Créer un design responsive et professionnel</li>
+                <li>Développer une architecture Go propre et maintenable</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>❓ FAQ - Gestion de Projet</h2>
+
+            <div class="faq-item">
+                <h3>Comment avez-vous décomposé le projet ? Quelles ont été les phases clés ?</h3>
+                <p>Le projet a été décomposé en plusieurs phases itératives :</p>
+                <ol>
+                    <li><strong>Phase de conception</strong> : Analyse des besoins, choix des technologies (Go, API OpenF1), définition de l'architecture MVC</li>
+                    <li><strong>Phase de développement backend</strong> : Mise en place des services API, contrôleurs, routes et gestion d'erreurs</li>
+                    <li><strong>Phase de développement frontend</strong> : Création des templates HTML, implémentation du CSS</li>
+                    <li><strong>Phase d'intégration</strong> : Connexion backend-frontend, tests fonctionnels, corrections de bugs</li>
+                    <li><strong>Phase de finalisation</strong> : Optimisation, documentation (README), ajout de fonctionnalités avancées comme la pagination</li>
+                </ol>
+                <p>Chaque phase a été validée par des tests manuels avant de passer à la suivante.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Comment avez-vous réparti les tâches ? Avez-vous utilisé une stratégie particulière ?</h3>
+                <p>Étant un projet individuel, j'ai adopté une approche méthodique de développement solo :</p>
+                <ul>
+                    <li><strong>Organisation temporelle</strong> : Travail par sessions de 2-3 heures avec pauses pour éviter la fatigue</li>
+                    <li><strong>Méthode Pomodoro</strong> : Alternance travail/concentration (25 min) et pauses (5 min)</li>
+                    <li><strong>Versionning Git</strong> : Commits réguliers avec messages descriptifs pour tracer l'évolution</li>
+                    <li><strong>Planification hebdomadaire</strong> : Définition d'objectifs quotidiens réalistes</li>
+                </ul>
+                <p>J'ai utilisé Trello pour organiser les tâches en colonnes (À faire, En cours, Terminé) et prioriser les fonctionnalités critiques.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Comment avez-vous géré votre temps ? Avez-vous défini des priorités ?</h3>
+                <p>La gestion du temps a été cruciale pour ce projet :</p>
+                <ul>
+                    <li><strong>Priorisation MoSCoW</strong> :
+                        <ul>
+                            <li><strong>Must have</strong> : Fonctionnalités core (liste pilotes, API, design de base)</li>
+                            <li><strong>Should have</strong> : Filtres, favoris, responsive design</li>
+                            <li><strong>Could have</strong> : Animations, optimisations, pagination</li>
+                            <li><strong>Won't have</strong> : Fonctionnalités non essentielles</li>
+                        </ul>
+                    </li>
+                    <li><strong>Planning réaliste</strong> : 4-5 semaines pour le développement complet</li>
+                    <li><strong>Flexibilité</strong> : Ajustement des priorités selon les difficultés rencontrées</li>
+                    <li><strong>Suivi quotidien</strong> : Revue des accomplissements et planification du lendemain</li>
+                </ul>
+                <p>Les imprévus (bugs API, problèmes de templates) ont été gérés en réajustant les priorités pour maintenir le cap.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Quelle stratégie avez-vous adoptée pour vous documenter ?</h3>
+                <p>La documentation a été multi-sources et structurée :</p>
+                <ul>
+                    <li><strong>Documentation officielle</strong> :
+                        <ul>
+                            <li>Documentation Go (https://golang.org/doc/)</li>
+                            <li>API OpenF1 (https://api.openf1.org/)</li>
+                            <li>MDN Web Docs pour HTML/CSS</li>
+                        </ul>
+                    </li>
+                    <li><strong>Communauté</strong> :
+                        <ul>
+                            <li>Stack Overflow pour les problèmes spécifiques</li>
+                            <li>Forum Go (https://forum.golangbridge.org/)</li>
+                            <li>GitHub pour exemples de projets similaires</li>
+                        </ul>
+                    </li>
+                    <li><strong>Apprentissage pratique</strong> :
+                        <ul>
+                            <li>Tests unitaires pour comprendre les APIs</li>
+                            <li>Utilisation de PostMan</li>
+                            <li>Revue de code personnelle pour améliorer les pratiques</li>
+                        </ul>
+                    </li>
+                </ul>
+            <div class="faq-item">
+                <h3>Quels ont été les principaux défis techniques ?</h3>
+                <p>Plusieurs défis ont été rencontrés :</p>
+                <ul>
+                    <li><strong>Architecture Go</strong> : Apprentissage du pattern MVC en Go avec templates</li>
+                    <li><strong>Gestion d'état</strong> : Implémentation des favoris sans base de données</li>
+                    <li><strong>API externe</strong> : Gestion des erreurs et timeouts de l'API OpenF1</li>
+                    <li><strong>Responsive design</strong> : Adaptation du CSS pour tous les écrans</li>
+                    <li><strong>Déploiement local</strong> : Configuration des chemins statiques</li>
+                </ul>
+                <p>Chaque défi a été résolu par itération : recherche, essai, correction, test.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Comment avez-vous assuré la qualité du code ?</h3>
+                <p>Plusieurs pratiques ont été mises en place :</p>
+                <ul>
+                    <li><strong>Code review personnel</strong> : Revue systématique avant commit</li>
+                    <li><strong>Tests manuels</strong> : Vérification de chaque fonctionnalité</li>
+                    <li><strong>Structure modulaire</strong> : Séparation claire contrôleurs/services/routes</li>
+                    <li><strong>Nommage cohérent</strong> : Conventions Go respectées</li>
+                    <li><strong>Documentation</strong> : Commentaires explicatifs dans le code</li>
+                </ul>
+                <p>L'accent a été mis sur la maintenabilité et l'évolutivité du code.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>🛠️ Technologies Utilisées</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div class="card">
+                    <h3>Backend</h3>
+                    <p>Go (Golang) - Serveur HTTP natif</p>
+                </div>
+                <div class="card">
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, Templates Go</p>
+                </div>
+                <div class="card">
+                    <h3>API</h3>
+                    <p>OpenF1 API - Données temps réel</p>
+                </div>
+                <div class="card">
+                    <h3>Design</h3>
+                    <p>Google Fonts, CSS Grid/Flexbox</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>📊 Métriques du Projet</h2>
+            <ul>
+                <li><strong>Lignes de code</strong> : ~1500 lignes (Go + HTML + CSS)</li>
+                <li><strong>Routes API</strong> : 8 routes principales</li>
+                <li><strong>Templates</strong> : 7 pages HTML</li>
+                <li><strong>Fonctionnalités</strong> : 15+ features implémentées</li>
+                <li><strong>Temps de développement</strong> : 5 semaines</li>
+                <li><strong>Technologies</strong> : 4 technologies principales</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 API F1 - Développé par Luca Barjon Antonini.</p>
+    </footer>
+</body>
+</html>
+{{end}}

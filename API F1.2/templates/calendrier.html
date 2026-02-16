@@ -1,0 +1,40 @@
+{{define "calendrier"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier F1</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Calendrier F1</h1>
+        <nav>
+            <a href="/">Accueil</a>
+            <a href="/calendrier">Calendrier</a>
+            <a href="/drivers">Pilotes</a>
+            <a href="/results">Classement</a>
+            <a href="/favoris">Favoris</a>
+            <a href="/about">À Propos</a>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Calendrier de la saison</h2>
+            <ul>
+                {{range .}}
+                <li>
+                    <strong>{{.SessionName}}</strong> - {{.CircuitShortName}}, {{.CountryName}} ({{.CountryCode}})<br>
+                    Du {{.DateStart}} au {{.DateEnd}} - {{.Location}} - Année {{.Year}}
+                </li>
+                {{end}}
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 API F1</p>
+    </footer>
+</body>
+</html>
+{{end}}
